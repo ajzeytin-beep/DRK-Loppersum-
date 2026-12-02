@@ -73,10 +73,10 @@ export async function flush() {
       st.syncedCount += batch.length;
       store.save();
     }
-    const exams = st.exams.filter((e) => !e.synced);
-    if (exams.length) {
+    for (let exams = st.exams.filter((e) => !e.synced).slice(0, 20); exams.length; exams = st.exams.filter((e) => !e.synced).slice(0, 20)) {
       await rpc("record_my_progress", { p_attempts: [], p_exams: exams.map(({ score, total, passed, at }) => ({ score, total, passed, at })) });
       exams.forEach((e) => { e.synced = true; });
+      store.save();
     }
     st.lastSync = Date.now();
     store.save();

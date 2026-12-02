@@ -72,8 +72,17 @@ export function switchTo(id) {
   return true;
 }
 
+// Abmelden. Ist alles an den Server übertragen, wird der Lernstand vom Gerät entfernt
+// (geteilte Geräte) – bei der nächsten Anmeldung kommt er vom Server zurück.
 export function logout() {
-  save();
+  const p = state.profile;
+  const synced = p && state.syncedCount >= state.history.length && state.exams.every((e) => e.synced);
+  if (p?.id && synced && p.role === "learner") {
+    try { localStorage.removeItem(stateKey(p.id)); } catch { /* ignorieren */ }
+    index.profiles = index.profiles.filter((x) => x.id !== p.id);
+  } else {
+    save();
+  }
   index.current = null;
   saveIndex();
   state = fresh();

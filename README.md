@@ -119,6 +119,7 @@ Nach der Anmeldung siehst du sofort den Stand deines Kurses. Die Ansicht aktuali
    3. `supabase/update-2.sql`
    4. `supabase/update-3.sql`
    5. `supabase/update-4.sql`
+   6. `supabase/update-7.sql` (Sicherheits-Härtung; die Nummern 5 und 6 gehören zur Vereinsverwaltung)
 
    Wer schon eingerichtet ist, führt nur die fehlenden Updates aus.
    **Wichtig:** `update-2.sql` nie erneut ausführen. Die Vereinsverwaltung (eigenes Repository „Buchhaltung-Loppersum“) nutzt dieselbe Datenbank und hat eine darin enthaltene Funktion erweitert.
@@ -132,8 +133,10 @@ Nach der Anmeldung siehst du sofort den Stand deines Kurses. Die Ansicht aktuali
 5. **Authentication → Sign In / Providers → Email:**
    - Email-Anmeldung aktiv lassen.
    - **„Confirm email“ ausschalten**, solange kein eigener E-Mail-Versand eingerichtet ist (siehe unten).
-6. **Authentication → URL Configuration:** *Site URL* und *Redirect URLs* auf `https://ajzeytin-beep.github.io/DRK-Loppersum-/` setzen.
-7. **Ersten Ausbilder eintragen** (nur einmal nötig, weitere Ausbilder gehen danach direkt in der App): In der App registrieren, dann im SQL Editor:
+6. **Sicherheit (empfohlen):** unter **Authentication → Sign In / Providers → Email** die Mindest-Passwortlänge auf 8 setzen; unter **Authentication → Attack Protection** den Schutz vor bekannten geleakten Passwörtern und ggf. CAPTCHA aktivieren. Solange „Confirm email“ aus ist, kann sich jemand mit fremder E-Mail-Adresse registrieren – Ausbilder sollten Personen vor der Freigabe kennen.
+   Die Bestehensgrenze der Prüfung (75 %) steht in `js/config.js` **und** in `update-7.sql` – bei einer Änderung beide anpassen.
+7. **Authentication → URL Configuration:** *Site URL* und *Redirect URLs* auf `https://ajzeytin-beep.github.io/DRK-Loppersum-/` setzen.
+8. **Ersten Ausbilder eintragen** (nur einmal nötig, weitere Ausbilder gehen danach direkt in der App): In der App registrieren, dann im SQL Editor:
 
    ```sql
    update public.profiles set role = 'instructor', course_code = 'LOP-2026' where email = 'deine@email.de';

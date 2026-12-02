@@ -31,7 +31,7 @@ const bar = (value, cls = "") => `<div class="bar ${cls}"><span style="width:${M
 const rateClass = (r) => (r == null ? "" : r >= 0.8 ? "good" : r >= 0.6 ? "mid" : "bad");
 
 const logos = () =>
-  `<img src="assets/logo-ov.png" alt="DRK OV Loppersum" class="logo" onerror="this.remove()">`;
+  `<img src="assets/logo-ov.png" alt="DRK OV Loppersum" class="logo">`;
 
 function clearTimer() {
   if (timer) { clearInterval(timer); timer = null; }
@@ -240,7 +240,7 @@ function loginView(tab) {
   view.innerHTML = `
     <div class="auth-wrap">
       <div class="card auth-card">
-        <div class="auth-logo"><img src="assets/logo-ov.png" alt="DRK OV Loppersum" onerror="this.remove()"></div>
+        <div class="auth-logo"><img src="assets/logo-ov.png" alt="DRK OV Loppersum"></div>
         <h1>Sani-Trainer</h1>
         <p class="muted auth-sub">${esc(CONFIG.orgName)} · Sanitätsausbildung</p>
         ${tabs ? `
@@ -852,6 +852,15 @@ async function validateAccount(opts) {
     return false;
   }
 }
+
+// Schutz gegen Einbetten in fremde Seiten (Clickjacking) – GitHub Pages kann keine Header setzen
+if (window.top !== window.self) {
+  try { window.top.location = window.location.href; } catch { document.documentElement.innerHTML = ""; }
+}
+
+// Logo, das nicht geladen werden kann, ausblenden (ersetzt die früheren onerror-Attribute, die die CSP verbietet)
+document.addEventListener("error", (e) => { if (e.target instanceof HTMLImageElement && e.target.closest(".logo, .auth-logo, img.logo")) e.target.remove(); }, true);
+document.querySelectorAll("img.logo").forEach((img) => { if (img.complete && !img.naturalWidth) img.remove(); });
 
 async function init() {
   try {
