@@ -1,7 +1,10 @@
 # Hält das kostenlose Supabase-Projekt wach.
 # Supabase pausiert Projekte, die eine Woche lang nicht genutzt werden. Diese Aufgabe
-# fragt die Datenbank zweimal pro Woche kurz ab, damit das nicht passiert.
-# Es wird nur der öffentliche Schlüssel aus js/config.js verwendet; es werden keine Daten gelesen oder geändert.
+# ruft zweimal pro Woche die Ping-Funktion wachhalten() auf, damit das nicht passiert.
+# Die Funktion gibt nur die Uhrzeit des Servers zurück und liest oder ändert keine Daten
+# (angelegt mit supabase/wachhalten.sql aus dem Repository Buchhaltung-Loppersum).
+# Es wird nur der öffentliche Schlüssel aus js/config.js verwendet.
+# Die Buchhaltung hat eine eigene Aufgabe für dienstags und samstags – zusammen viermal pro Woche.
 # Manuell starten: GitHub → Actions → „Supabase wach halten“ → „Run workflow“.
 name: Supabase wach halten
 
@@ -12,23 +15,40 @@ on:
 
 permissions:
   contents: read
+  actions: write # damit GitHub den Zeitplan nicht nach 60 Tagen ohne Änderungen abschaltet
 
 jobs:
   ping:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Datenbank kurz abfragen
         run: |
           URL=$(grep -o 'https://[a-z0-9]*\.supabase\.co' js/config.js | head -1)
           KEY=$(grep -o 'sb_publishable_[A-Za-z0-9_]*' js/config.js | head -1)
+          CODE=000
           for i in 1 2 3; do
-            CODE=$(curl -s -o /dev/null -w "%{http_code}" -m 30 \
-              -H "apikey: $KEY" "$URL/rest/v1/courses?select=code&limit=1") || CODE=000
-            echo "Antwort von Supabase: HTTP $CODE"
-            if [ "$CODE" -ge 200 ] && [ "$CODE" -lt 500 ]; then exit 0; fi
+            # Ping-Funktion: erfolgreiche Abfrage (HTTP 200) – zählt bei Supabase als Nutzung
+            CODE=$(curl -sS -o /tmp/antwort -w "%{http_code}" -m 30 -X POST \
+              -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}' \
+              "$URL/rest/v1/rpc/wachhalten" 2>/tmp/fehler || true)
+            if [ "$CODE" = "200" ]; then echo "Datenbank ist wach, Abfrage erfolgreich (Serverzeit $(cat /tmp/antwort))."; exit 0; fi
+            if [ "$CODE" = "404" ]; then
+              echo "::warning::Die Funktion „wachhalten“ fehlt – supabase/wachhalten.sql aus dem Repository Buchhaltung-Loppersum in Supabase ausführen. Ersatzweise wird eine Tabelle abgefragt."
+              CODE=$(curl -sS -o /dev/null -w "%{http_code}" -m 30 \
+                -H "apikey: $KEY" "$URL/rest/v1/courses?select=code&limit=1" 2>/tmp/fehler || true)
+              if [ "$CODE" -ge 200 ] && [ "$CODE" -lt 500 ]; then echo "Datenbank antwortet (HTTP $CODE)."; exit 0; fi
+            fi
+            [ -s /tmp/fehler ] && echo "Verbindungsfehler: $(cat /tmp/fehler)"
+            echo "Versuch $i: HTTP $CODE – neuer Versuch in 20 Sekunden"
             sleep 20
           done
-          echo "::error::Supabase ist nicht erreichbar – ist das Projekt pausiert? Im Dashboard auf „Restore project“ klicken."
+          echo "::error::Supabase ist nicht erreichbar (HTTP $CODE) – ist das Projekt pausiert? Bei supabase.com im Projekt DRK-Loppersum auf „Restore project“ klicken."
           exit 1
+
+      - name: Zeitplan aktiv halten
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/supabase-wachhalten.yml/enable" || true
