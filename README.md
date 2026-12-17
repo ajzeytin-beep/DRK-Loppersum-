@@ -112,6 +112,8 @@ Nach der Anmeldung siehst du sofort den Stand deines Kurses. Die Ansicht aktuali
 
 ## Supabase einrichten
 
+> **Pausierung verhindern:** Kostenlose Supabase-Projekte werden nach einer Woche ohne Nutzung pausiert („Keine Verbindung zum Server“ in der App). Die GitHub-Aufgabe `.github/workflows/supabase-wachhalten.yml` fragt die Datenbank deshalb montags und donnerstags kurz ab. Ist das Projekt doch pausiert: Supabase-Dashboard → Projekt öffnen → **„Restore project“**. GitHub schaltet zeitgesteuerte Aufgaben nach 60 Tagen ohne Änderungen am Repository ab – dann unter **Actions** wieder aktivieren.
+
 1. Ein Konto auf <https://supabase.com> anlegen und ein Projekt erstellen (Region: Frankfurt / eu-central-1).
 2. Im **SQL Editor** nacheinander ausführen:
    1. `supabase/schema.sql`
