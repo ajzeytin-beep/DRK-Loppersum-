@@ -1,6 +1,6 @@
 // Service Worker: macht die App offline nutzbar.
 // Bei Änderungen an Fragen oder Code die Versionsnummer erhöhen.
-const CACHE = "sani-trainer-v20";
+const CACHE = "sani-trainer-v21";
 const ASSETS = [
   "./",
   "index.html",

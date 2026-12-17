@@ -125,6 +125,7 @@ Nach der Anmeldung siehst du sofort den Stand deines Kurses. Die Ansicht aktuali
    5. `supabase/update-4.sql`
    6. `supabase/update-7.sql` (Sicherheits-Härtung; die Nummern 5 und 6 gehören zur Vereinsverwaltung)
    7. `supabase/update-8.sql` (Stufe „Einsatzpraxis“ – Antworten aus Stufe 6 werden gespeichert)
+   8. `supabase/update-9.sql` (Schutz für das Hauptkonto: der erste Ausbilder eines Kurses kann nicht entzogen werden)
 
    Wer schon eingerichtet ist, führt nur die fehlenden Updates aus.
    **Wichtig:** `update-2.sql` nie erneut ausführen. Die Vereinsverwaltung (eigenes Repository „Buchhaltung-Loppersum“) nutzt dieselbe Datenbank und hat eine darin enthaltene Funktion erweitert.

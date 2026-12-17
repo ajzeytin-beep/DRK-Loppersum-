@@ -247,9 +247,9 @@ function renderInstructors(el, list, reload) {
       <ul class="pending-list">${list.map((i) => `
         <li data-id="${esc(i.id)}">
           <span class="avatar avatar-shield">${icon("shield")}</span>
-          <div class="pp-text"><strong>${esc(i.name || "Ohne Namen")}${i.me ? ' <span class="tag tag-muted">du</span>' : ""}</strong>
+          <div class="pp-text"><strong>${esc(i.name || "Ohne Namen")}${i.owner ? ' <span class="tag tag-red" title="Geschützt – die Rechte können nicht entzogen werden">Hauptkonto</span>' : ""}${i.me ? ' <span class="tag tag-muted">du</span>' : ""}</strong>
             <span class="small muted">${esc(i.email || "")}</span></div>
-          ${i.me ? "" : '<div class="pending-actions"><button class="btn btn-ghost btn-sm" data-act="demote">Ausbilder-Rechte entziehen</button></div>'}
+          ${i.me || i.owner ? "" : '<div class="pending-actions"><button class="btn btn-ghost btn-sm" data-act="demote">Ausbilder-Rechte entziehen</button></div>'}
         </li>`).join("")}</ul>
     </section>`;
   el.querySelectorAll("[data-act=demote]").forEach((b) => b.addEventListener("click", async () => {
