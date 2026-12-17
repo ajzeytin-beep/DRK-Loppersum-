@@ -12,6 +12,8 @@ export const CONFIG = {
 
   // Ab diesem Anteil sicher beantworteter Fragen wird die nächste Stufe freigeschaltet.
   unlockThreshold: 0.8,
+  // Stufe „Einsatzpraxis“: alle vier Stufen zu diesem Anteil sicher UND Prüfungssimulation bestanden
+  expertThreshold: 0.9,
   // Anzahl Fragen pro Lerneinheit
   sessionSize: 10,
   // Prüfungssimulation (an eure Lehrgangsprüfung anpassen)

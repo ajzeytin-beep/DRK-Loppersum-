@@ -12,8 +12,9 @@ Nach dem ersten Aufruf funktioniert sie auch **offline**.
   3. Notfallbilder
   4. Fallbeispiele Ostfriesland
   5. Prüfungssimulation
+  6. **Einsatzpraxis (Erweiterung für die Besten):** MANV/Sichtung, Großveranstaltungen, Zusammenarbeit mit dem Rettungsdienst, Watt, Bauernhof, Notgeburt
 
-  Eine Stufe wird freigeschaltet, sobald 80 % der vorherigen sicher sitzen.
+  Eine Stufe wird freigeschaltet, sobald 80 % der vorherigen sicher sitzen. Die Einsatzpraxis öffnet sich erst, wenn alle vier Stufen zu 90 % sicher sitzen **und** die Prüfungssimulation bestanden ist (der Schalter „Alle Stufen freischalten“ gilt dafür nicht). Ausbilder sehen sie immer.
 - **Fragetypen:** Einfachauswahl, Mehrfachauswahl, Richtig/Falsch, Reihenfolge und Fallbeispiele in mehreren Schritten.
 - **Erklärung zu jeder Antwort.**
 - **Karteikasten-Wiederholung:** Falsche Antworten kommen sofort wieder, richtige in wachsenden Abständen.
@@ -33,6 +34,7 @@ Alle Fragen liegen als JSON im Ordner `data/`. Zum Ändern braucht es keine Prog
 | `data/meta.json` | Themen und Stufen |
 | `data/level1.json` … `level3.json` | Einzelfragen |
 | `data/level4.json` | Fallbeispiele |
+| `data/level6.json` | Einsatzpraxis (Erweiterung, Fragen und Fälle) |
 | `data/cards.json` | Merkkarten |
 | `data/protokoll.json` | Protokoll-Übung: Aufbau des Bogens und Einsätze mit Musterlösung (`required` = muss angekreuzt sein, `optional` = darf angekreuzt sein) |
 
@@ -122,6 +124,7 @@ Nach der Anmeldung siehst du sofort den Stand deines Kurses. Die Ansicht aktuali
    4. `supabase/update-3.sql`
    5. `supabase/update-4.sql`
    6. `supabase/update-7.sql` (Sicherheits-Härtung; die Nummern 5 und 6 gehören zur Vereinsverwaltung)
+   7. `supabase/update-8.sql` (Stufe „Einsatzpraxis“ – Antworten aus Stufe 6 werden gespeichert)
 
    Wer schon eingerichtet ist, führt nur die fehlenden Updates aus.
    **Wichtig:** `update-2.sql` nie erneut ausführen. Die Vereinsverwaltung (eigenes Repository „Buchhaltung-Loppersum“) nutzt dieselbe Datenbank und hat eine darin enthaltene Funktion erweitert.

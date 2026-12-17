@@ -89,6 +89,16 @@
       "id": "protokoll",
       "label": "SAN-Protokoll & Dokumentation",
       "short": "Prot"
+    },
+    {
+      "id": "manv",
+      "label": "MANV & Großschadenslage",
+      "short": "MANV"
+    },
+    {
+      "id": "einsatz",
+      "label": "Besondere Einsatzlagen",
+      "short": "Lage"
     }
   ],
   "levels": [
@@ -116,6 +126,11 @@
       "level": 5,
       "title": "Prüfungssimulation",
       "description": "Gemischte Abschlussprüfung mit Zeitlimit – wie im Lehrgang."
+    },
+    {
+      "level": 6,
+      "title": "Einsatzpraxis",
+      "description": "Für die Besten: MANV und Sichtung, Großveranstaltungen, Zusammenarbeit mit dem Rettungsdienst, Watt, Bauernhof und Notgeburt."
     }
   ],
   "sources": {

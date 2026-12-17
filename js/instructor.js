@@ -291,8 +291,8 @@ async function manageLearner(l, action, reload) {
 
 // Anzahl Fragen je Stufe (Fall-Schritte zählen einzeln, wie auf dem Server)
 function levelTotals() {
-  const t = { 1: 0, 2: 0, 3: 0, 4: 0 };
-  for (const i of DATA.items) t[i.level] += i.type === "case" ? i.steps.length : 1;
+  const t = { 1: 0, 2: 0, 3: 0, 4: 0, 6: 0 };
+  for (const i of DATA.items) t[i.level] = (t[i.level] || 0) + (i.type === "case" ? i.steps.length : 1);
   return t;
 }
 
@@ -308,7 +308,7 @@ function relDay(d) {
 
 function renderStats(el, stats, reload) {
   const totals = levelTotals();
-  const allTotal = Object.values(totals).reduce((a, b) => a + b, 0);
+  const allTotal = [1, 2, 3, 4].reduce((a, lv) => a + totals[lv], 0); // Fortschritt = Grundausbildung (ohne Einsatzpraxis)
 
   const learners = (stats.learners || []).map((l) => {
     const n = Object.values(l.topics || {}).reduce((s, t) => s + t.n, 0);
@@ -318,7 +318,11 @@ function renderStats(el, stats, reload) {
     const levels = [1, 2, 3, 4].map((lv) => Math.min(1, (l.mastered?.[lv] || 0) / (totals[lv] || 1)));
     const mastered = [1, 2, 3, 4].reduce((s, lv) => s + Math.min(l.mastered?.[lv] || 0, totals[lv]), 0);
     const current = levels.findIndex((p) => p < CONFIG.unlockThreshold);
+    const passedExam = exams.some((e) => e.passed);
+    const expertOpen = passedExam && levels.every((p) => p >= CONFIG.expertThreshold);
+    const expert = Math.min(1, (l.mastered?.[6] || 0) / (totals[6] || 1));
     return {
+      expertOpen, expert,
       ...l, n, c, rate: n ? c / n : null, best: best < 0 ? null : best, passed: exams.some((e) => e.passed),
       levels, progress: allTotal ? mastered / allTotal : 0, stage: current === -1 ? 5 : current + 1,
     };
@@ -380,7 +384,7 @@ function renderStats(el, stats, reload) {
               <th>${esc(l.name)}${l.account === false ? ' <span class="tag tag-muted" title="Eintrag aus der Zeit vor den Konten">ohne Konto</span>' : ""}</th>
               <td><div class="pt-bar"><div class="bar ${progClass(l.progress)}"><span style="width:${Math.round(l.progress * 100)}%"></span></div><strong>${pct(l.progress)}</strong></div></td>
               <td><div class="stage-dots">${l.levels.map((p, k) => `<span class="dot-lv ${p >= CONFIG.unlockThreshold ? "done" : p > 0 ? "part" : ""}" title="Stufe ${k + 1}: ${pct(p)} sicher">${k + 1}</span>`).join("")}</div></td>
-              <td class="small">${esc(stageLabel(l.stage))}</td>
+              <td class="small">${esc(stageLabel(l.stage))}${l.expertOpen || l.expert > 0 ? `<br><span class="tag tag-red" title="Erweiterung Einsatzpraxis: ${pct(l.expert)} sicher">★ Einsatzpraxis ${pct(l.expert)}</span>` : ""}</td>
               <td><span class="${rateClass(l.rate)}">${pct(l.rate)}</span> <span class="small muted">(${l.n})</span></td>
               <td>${l.best == null ? '<span class="muted">–</span>' : `<span class="tag ${l.passed ? "tag-ok" : "tag-red"}">${pct(l.best)}</span>`}</td>
               <td class="small muted">${relDay(l.last_seen)}</td>

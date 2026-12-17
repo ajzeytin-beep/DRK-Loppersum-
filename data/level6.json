@@ -1,0 +1,664 @@
+{
+  "level": 6,
+  "items": [
+    {
+      "id": "l6-manv-def",
+      "topic": "manv",
+      "type": "single",
+      "question": "Wann spricht man von einem Massenanfall von Verletzten (MANV)?",
+      "options": [
+        "Wenn mehr Verletzte oder Erkrankte zu versorgen sind, als der Regelrettungsdienst vor Ort sofort versorgen kann",
+        "Ab genau 5 Verletzten, unabhängig von den Kräften vor Ort",
+        "Nur bei Großbränden",
+        "Wenn ein Notarzt nachgefordert wird"
+      ],
+      "answer": 0,
+      "explanation": "Entscheidend ist das Missverhältnis zwischen Patientenzahl und verfügbaren Kräften. Dann gilt: nicht mehr individualmedizinisch, sondern so, dass möglichst viele überleben."
+    },
+    {
+      "id": "l6-manv-erstes",
+      "topic": "manv",
+      "type": "single",
+      "question": "Du triffst als erstes Team an einer Einsatzstelle mit vielen Verletzten ein. Was ist deine wichtigste Aufgabe?",
+      "options": [
+        "Lage erkunden und eine strukturierte Rückmeldung an die Leitstelle geben, bevor du dich in die Versorgung eines Einzelnen bindest",
+        "Sofort den ersten Patienten, den du siehst, vollständig versorgen",
+        "Alle Patienten selbst zum Rettungswagen tragen",
+        "Abwarten, bis der Organisatorische Leiter eintrifft"
+      ],
+      "answer": 0,
+      "explanation": "Das erste Team legt die Grundlage für den ganzen Einsatz: Gefahren, Anzahl und Schwere der Verletzten, Zufahrt und Nachforderung. Wer sich sofort in einen Patienten „verbeißt“, verliert den Überblick."
+    },
+    {
+      "id": "l6-manv-rueckmeldung",
+      "topic": "manv",
+      "type": "multi",
+      "question": "Was gehört in die erste Rückmeldung an die Leitstelle bei einer Großschadenslage?",
+      "options": [
+        "Genauer Einsatzort und Anfahrtsweg",
+        "Was ist passiert (Art des Schadens)",
+        "Geschätzte Anzahl der Betroffenen und wie schwer verletzt",
+        "Gefahren an der Einsatzstelle und benötigte Kräfte (Nachforderung)",
+        "Die Namen aller Verletzten"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Kurz und strukturiert: Wo – Was – Wie viele – Gefahren – Nachforderung. Namen sind in dieser Phase unwichtig und kosten Zeit."
+    },
+    {
+      "id": "l6-sk-rot",
+      "topic": "manv",
+      "type": "single",
+      "question": "Welche Sichtungskategorie bedeutet „akute vitale Bedrohung – Sofortbehandlung“?",
+      "options": [
+        "SK I (rot)",
+        "SK II (gelb)",
+        "SK III (grün)",
+        "SK IV (blau)"
+      ],
+      "answer": 0,
+      "explanation": "SK I/rot: sofort behandeln. SK II/gelb: schwer verletzt, Behandlung kann kurz warten. SK III/grün: leicht verletzt. SK IV/blau: ohne Überlebenschance, betreuende (abwartende) Behandlung. Tote werden gesondert gekennzeichnet."
+    },
+    {
+      "id": "l6-sk-gruen",
+      "topic": "manv",
+      "type": "single",
+      "question": "Bei der Vorsichtung (z. B. nach mSTaRT) – welche Patienten werden zuerst als „grün“ herausgefiltert?",
+      "options": [
+        "Alle, die selbstständig gehen können",
+        "Alle, die bewusstlos sind",
+        "Alle Kinder",
+        "Alle mit sichtbaren Blutungen"
+      ],
+      "answer": 0,
+      "explanation": "Wer gehen kann, wird zu einer Sammelstelle für Leichtverletzte geschickt. So bleibt Zeit für die Liegenden – gehfähige Patienten werden später noch einmal nachgesichtet."
+    },
+    {
+      "id": "l6-sk-rot-kriterien",
+      "topic": "manv",
+      "type": "multi",
+      "question": "Welche Befunde führen bei der Vorsichtung nach mSTaRT zur Kategorie „rot“?",
+      "options": [
+        "Spritzende/lebensbedrohliche Blutung",
+        "Atemfrequenz über 30 pro Minute",
+        "Radialispuls nicht tastbar oder Rekapillarisierungszeit über 2 Sekunden",
+        "Befolgt einfache Aufforderungen nicht",
+        "Kann selbstständig gehen"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Kritische Blutung, Atmung, Kreislauf, Bewusstsein – das sind die Prüfpunkte. Gehfähigkeit führt dagegen zu „grün“."
+    },
+    {
+      "id": "l6-sk-behandeln",
+      "topic": "manv",
+      "type": "truefalse",
+      "question": "Während der Vorsichtung führst du nur lebensrettende Sofortmaßnahmen durch (z. B. Blutung stoppen, Atemweg freimachen) und gehst dann zum nächsten Patienten.",
+      "answer": true,
+      "explanation": "Genau so: Sichtung muss schnell gehen. Nur Maßnahmen, die sofort Leben retten und wenige Sekunden dauern – danach weiter zum Nächsten."
+    },
+    {
+      "id": "l6-manv-leitung",
+      "topic": "manv",
+      "type": "single",
+      "question": "Wer leitet bei einem MANV den Rettungsdiensteinsatz gemeinsam?",
+      "options": [
+        "Leitender Notarzt (LNA) und Organisatorischer Leiter Rettungsdienst (OrgL)",
+        "Der erste eintreffende Sanitäter allein",
+        "Die Polizei",
+        "Der Veranstalter"
+      ],
+      "answer": 0,
+      "explanation": "LNA (medizinische Leitung) und OrgL (organisatorische Leitung) bilden die Sanitätseinsatzleitung. Bis sie da sind, führt die erste eintreffende Besatzung."
+    },
+    {
+      "id": "l6-manv-raeume",
+      "topic": "manv",
+      "type": "multi",
+      "question": "Welche Bereiche werden bei einer größeren Schadenslage typischerweise eingerichtet?",
+      "options": [
+        "Patientenablage bzw. Behandlungsplatz",
+        "Bereitstellungsraum für anrückende Fahrzeuge",
+        "Sammelstelle für Leichtverletzte/Unverletzte",
+        "Ein Wartezimmer im Krankenhaus für alle"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Geordnete Räume verhindern Chaos: Patientenablage/Behandlungsplatz, Bereitstellungsraum (Fahrzeuge warten dort auf Abruf) und Sammelstellen. Ein geordneter Abtransport verhindert, dass ein Krankenhaus überlaufen wird."
+    },
+    {
+      "id": "l6-psnv",
+      "topic": "manv",
+      "type": "single",
+      "question": "Was ist psychosoziale Notfallversorgung (PSNV)?",
+      "options": [
+        "Betreuung von Betroffenen, Angehörigen und Einsatzkräften, z. B. durch Krisenintervention, Notfallseelsorge und Einsatznachsorge",
+        "Die Gabe von Beruhigungsmitteln",
+        "Eine Polizeibefragung nach dem Einsatz",
+        "Nur ein anderer Name für den Rettungsdienst"
+      ],
+      "answer": 0,
+      "explanation": "Belastende Einsätze hinterlassen Spuren – auch bei Helfern. Unverletzte Betroffene brauchen Betreuung, Einsatzkräfte Nachsorge. Es ist normal, darüber zu sprechen."
+    },
+    {
+      "id": "l6-gams",
+      "topic": "einsatz",
+      "type": "single",
+      "question": "Wofür steht die GAMS-Regel bei Gefahrstoffeinsätzen?",
+      "options": [
+        "Gefahr erkennen – Absperren – Menschenrettung durchführen – Spezialkräfte alarmieren",
+        "Gurt anlegen – Atmung prüfen – Monitor anschließen – Sauerstoff geben",
+        "Gehen – Atmen – Melden – Sichten",
+        "Glukose – Aspirin – Morphin – Sauerstoff"
+      ],
+      "answer": 0,
+      "explanation": "Bei Gefahrstoffen gilt: Abstand halten, mit dem Wind im Rücken anfahren, nichts anfassen und Feuerwehr/ABC-Kräfte holen. Menschenrettung nur ohne Selbstgefährdung."
+    },
+    {
+      "id": "l6-maurer",
+      "topic": "sd",
+      "type": "single",
+      "question": "Wozu dient das „Maurer-Schema“ im Sanitätsdienst?",
+      "options": [
+        "Zur Gefährdungsabschätzung: wie viele Helfer und welche Mittel eine Veranstaltung braucht",
+        "Zur Sichtung bei einem MANV",
+        "Zur Beurteilung von Verbrennungen",
+        "Zur Einteilung der Pausen der Helfer"
+      ],
+      "answer": 0,
+      "explanation": "Das Maurer-Schema berechnet aus Besucherzahl, Art der Veranstaltung, Prominenz, Polizeieinschätzung u. a. den Bedarf an Sanitätskräften und Fahrzeugen."
+    },
+    {
+      "id": "l6-veranstaltung-vorbereitung",
+      "topic": "sd",
+      "type": "multi",
+      "question": "Was klärst du vor Beginn eines Sanitätsdienstes auf einer Großveranstaltung?",
+      "options": [
+        "Standort der Unfallhilfsstelle, Zu- und Abfahrtswege für den Rettungsdienst",
+        "Erreichbarkeit: Funkkanal, Rufnamen, Ansprechpartner von Veranstalter und Polizei",
+        "Wer im Notfall was macht (Streifen, Einsatzleitung, Dokumentation)",
+        "Wo es die besten Plätze zum Zuschauen gibt"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Gute Vorbereitung entscheidet: Wege, Kommunikation und Zuständigkeiten müssen vor dem ersten Einsatz klar sein."
+    },
+    {
+      "id": "l6-gewalt",
+      "topic": "sd",
+      "type": "single",
+      "question": "Auf einem Festival eskaliert eine Schlägerei, während du einen Verletzten versorgst. Was tust du?",
+      "options": [
+        "Eigenschutz geht vor: mit dem Patienten wenn möglich in Sicherheit gehen, sonst zurückziehen und Polizei/Sicherheitsdienst rufen",
+        "Dazwischengehen und schlichten",
+        "Weiter versorgen, egal was passiert",
+        "Die Beteiligten fotografieren"
+      ],
+      "answer": 0,
+      "explanation": "Du nützt niemandem, wenn du selbst verletzt wirst. Rückzug ist keine Schwäche – die Versorgung geht weiter, sobald die Lage sicher ist."
+    },
+    {
+      "id": "l6-ko-tropfen",
+      "topic": "vergiftung",
+      "type": "single",
+      "question": "Eine junge Frau auf einer Party wird plötzlich sehr schläfrig und verwirrt, obwohl sie laut Freundin kaum getrunken hat. Woran musst du denken?",
+      "options": [
+        "An K.-o.-Tropfen: Atemwege sichern, nicht allein lassen, Rettungsdienst, Hinweis für die Ärzte (Nachweis nur wenige Stunden möglich)",
+        "Sie ist einfach müde – nach Hause schicken",
+        "An Unterzuckerung – auf keinen Fall weiter untersuchen",
+        "An einen Sonnenstich"
+      ],
+      "answer": 0,
+      "explanation": "Bewusstseinsstörung ohne passende Erklärung ist immer ernst. Bei Verdacht auf K.-o.-Tropfen: überwachen, Atemweg sichern und den Verdacht weitergeben – Spuren sind nur kurz nachweisbar."
+    },
+    {
+      "id": "l6-rd-assistenz",
+      "topic": "kommunikation",
+      "type": "single",
+      "question": "Der Notfallsanitäter bittet dich, einen venösen Zugang vorzubereiten. Was ist deine Aufgabe als Sanitäter?",
+      "options": [
+        "Material bereitlegen (Stauschlauch, Desinfektion, Venenverweilkanüle, Pflaster, ggf. Infusion), Hygiene beachten und assistieren",
+        "Den Zugang selbst legen, um Zeit zu sparen",
+        "Ablehnen – Sanitäter dürfen beim Zugang nicht helfen",
+        "Die Infusion schon mal ohne Rücksprache anhängen"
+      ],
+      "answer": 0,
+      "explanation": "Sanitäter assistieren – das Legen des Zugangs ist Aufgabe des Rettungsfachpersonals. Gute Assistenz heißt: vorausdenken, Material vollständig bereitlegen, sauber arbeiten."
+    },
+    {
+      "id": "l6-rd-monitoring",
+      "topic": "kommunikation",
+      "type": "multi",
+      "question": "Womit kannst du den Rettungsdienst beim Monitoring unterstützen?",
+      "options": [
+        "Pulsoxymeter anlegen",
+        "Blutdruckmanschette anlegen und messen",
+        "EKG-Elektroden nach Anweisung kleben",
+        "Medikamente eigenständig verabreichen"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Messen, anlegen, beobachten und Werte melden – das entlastet das Team enorm. Medikamente gibt das Rettungsfachpersonal bzw. der Notarzt."
+    },
+    {
+      "id": "l6-uebergabe",
+      "topic": "kommunikation",
+      "type": "single",
+      "question": "Was macht eine gute Übergabe an den Rettungsdienst aus?",
+      "options": [
+        "Kurz, strukturiert (z. B. nach xABCDE und SAMPLER), mit Zeitpunkten, Maßnahmen und Verlauf – alle hören kurz zu",
+        "Möglichst ausführlich, mit allen Details der Anfahrt",
+        "Nur das SAN-Protokoll übergeben, ohne etwas zu sagen",
+        "Während der Rettungsdienst schon arbeitet, nebenbei erzählen"
+      ],
+      "answer": 0,
+      "explanation": "Eine gute Übergabe dauert unter einer Minute: Wer, was ist passiert, was ist auffällig (xABCDE), was wurde gemacht, wie hat es sich entwickelt. Das Protokoll ergänzt die mündliche Übergabe."
+    },
+    {
+      "id": "l6-closed-loop",
+      "topic": "kommunikation",
+      "type": "truefalse",
+      "question": "„Closed-Loop-Kommunikation“ bedeutet: Eine Anweisung wird vom Empfänger wiederholt und nach der Ausführung zurückgemeldet.",
+      "answer": true,
+      "explanation": "Beispiel: „Sauerstoff 10 Liter über Maske.“ – „Sauerstoff 10 Liter über Maske, verstanden.“ – … – „Sauerstoff läuft.“ So gehen im Stress keine Aufträge verloren."
+    },
+    {
+      "id": "l6-ertrinken-rea",
+      "topic": "einsatz",
+      "type": "single",
+      "question": "Ein Kind wurde leblos aus dem Wasser gerettet und atmet nicht normal. Womit beginnst du laut ERC-Leitlinien?",
+      "options": [
+        "Mit 5 initialen Beatmungen, dann 30:2",
+        "Sofort mit 30 Thoraxkompressionen",
+        "Mit Wasser aus der Lunge pressen",
+        "Mit Aufwärmen"
+      ],
+      "answer": 0,
+      "explanation": "Beim Ertrinken ist Sauerstoffmangel die Ursache des Kreislaufstillstands – deshalb zuerst 5 Beatmungen. Versuche, Wasser aus der Lunge zu entfernen, kosten nur Zeit."
+    },
+    {
+      "id": "l6-bergungstod",
+      "topic": "thermisch",
+      "type": "single",
+      "question": "Warum soll ein stark unterkühlter Patient möglichst horizontal und schonend gerettet werden?",
+      "options": [
+        "Weil Bewegung und Aufrichten zu Kreislaufversagen und Herzrhythmusstörungen führen können („Bergungstod“)",
+        "Weil er sonst schneller warm wird",
+        "Damit er nicht friert",
+        "Das spielt keine Rolle"
+      ],
+      "answer": 0,
+      "explanation": "Kaltes Blut aus Armen und Beinen kann beim Bewegen zum Herzen strömen; Aufrichten kann den Kreislauf zusammenbrechen lassen. Grundsatz: „Niemand ist tot, bevor er nicht warm und tot ist.“"
+    },
+    {
+      "id": "l6-watt",
+      "topic": "einsatz",
+      "type": "multi",
+      "question": "Ein Wattwanderer meldet sich per Handy, er habe die Orientierung verloren. Was ist richtig?",
+      "options": [
+        "Sofort Leitstelle bzw. Seenotrettung (DGzRS) alarmieren – die Flut kommt schnell",
+        "Den Anrufer bitten, am Ort zu bleiben und den Standort (z. B. GPS-Daten) durchzugeben",
+        "Selbst ohne Ortskenntnis ins Watt laufen und suchen",
+        "Ihm raten, durch den nächsten Priel zu schwimmen"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Im Watt drohen Flut, Priele und Nebel. Rettung nur durch Ortskundige und Spezialkräfte (Seenotrettung, Wasserrettung, Hubschrauber). Wer unvorbereitet hinterherläuft, wird selbst zum Patienten."
+    },
+    {
+      "id": "l6-guelle",
+      "topic": "einsatz",
+      "type": "single",
+      "question": "Ein Landwirt ist in einer Güllegrube zusammengebrochen. Ein Helfer will hinunterklettern. Was tust du?",
+      "options": [
+        "Ihn zurückhalten: Lebensgefahr durch Gase (z. B. Schwefelwasserstoff) – Rettung nur durch Feuerwehr mit Atemschutz",
+        "Mit einem nassen Tuch vor dem Mund selbst hinuntersteigen",
+        "Schnell hinterherklettern, bevor es zu spät ist",
+        "Wasser in die Grube schütten"
+      ],
+      "answer": 0,
+      "explanation": "In Güllegruben und Silos sammeln sich giftige oder erstickende Gase. Immer wieder sterben dabei auch Retter. Nur mit umluftunabhängigem Atemschutz – also Feuerwehr nachfordern."
+    },
+    {
+      "id": "l6-amputat",
+      "topic": "trauma",
+      "type": "single",
+      "question": "Bei einem Unfall mit einer Landmaschine wurde ein Finger abgetrennt. Wie versorgst du das Amputat?",
+      "options": [
+        "Trocken in sterile Kompresse, in einen Beutel; diesen in einen zweiten Beutel mit Eiswasser – kein direkter Kontakt mit Eis",
+        "Direkt auf Eis legen",
+        "In Desinfektionsmittel einlegen",
+        "Abwaschen und in die Hosentasche des Patienten stecken"
+      ],
+      "answer": 0,
+      "explanation": "Kühl, aber nicht gefroren: Direkter Eiskontakt zerstört Gewebe. Zuerst aber den Patienten versorgen (Blutung stillen!), das Amputat kommt mit ins Krankenhaus."
+    },
+    {
+      "id": "l6-geburt-lage",
+      "topic": "einsatz",
+      "type": "single",
+      "question": "Eine Schwangere im letzten Drittel der Schwangerschaft wird beim Liegen auf dem Rücken blass und schwindelig. Was tust du?",
+      "options": [
+        "Auf die linke Seite lagern – die Gebärmutter drückt auf die untere Hohlvene (Vena-cava-Kompressionssyndrom)",
+        "Beine hochlegen und flach auf dem Rücken lassen",
+        "Aufsetzen und Wasser trinken lassen",
+        "Nichts – das ist in der Schwangerschaft normal"
+      ],
+      "answer": 0,
+      "explanation": "In Rückenlage drückt die Gebärmutter die untere Hohlvene ab, weniger Blut fließt zum Herzen. Linksseitenlage löst das Problem meist sofort."
+    },
+    {
+      "id": "l6-geburt-kind",
+      "topic": "kinder",
+      "type": "multi",
+      "question": "Ein Kind wurde gerade schnell geboren, der Rettungsdienst ist noch unterwegs. Was ist richtig?",
+      "options": [
+        "Kind sofort abtrocknen und warm halten (Haut-zu-Haut auf den Bauch der Mutter, zudecken, Mütze)",
+        "Atmung und Hautfarbe beobachten",
+        "Zeit der Geburt notieren",
+        "Kind an den Beinen hochhalten und klapsen",
+        "Nabelschnur sofort mit einer Schere durchschneiden"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Neugeborene kühlen extrem schnell aus – Wärme ist das Wichtigste. Abtrocknen regt die Atmung an. Die Nabelschnur wird vom Rettungsdienst steril abgeklemmt und durchtrennt; es eilt nicht."
+    },
+    {
+      "id": "l6-hitzschlag",
+      "topic": "thermisch",
+      "type": "single",
+      "question": "Ein Läufer bricht bei 30 °C im Ziel zusammen, ist verwirrt, die Haut ist heiß. Was hat Vorrang?",
+      "options": [
+        "Schnelles, kräftiges Kühlen (Schatten, Kleidung öffnen, nasse Tücher, Wasser, Luftzug) und Rettungsdienst",
+        "Erst einmal ausruhen lassen und später kontrollieren",
+        "Warm zudecken, damit er nicht auskühlt",
+        "Ihm sofort viel zu trinken geben, obwohl er verwirrt ist"
+      ],
+      "answer": 0,
+      "explanation": "Hitzschlag ist lebensbedrohlich: Bei Bewusstseinsstörung und hoher Körpertemperatur zählt jede Minute Kühlung. Bewusstseinsgestörte bekommen nichts zu trinken."
+    },
+    {
+      "id": "c6-busunfall",
+      "topic": "manv",
+      "type": "case",
+      "title": "Busunfall an der Landstraße",
+      "scenario": "Ein voll besetzter Reisebus ist auf der Landstraße bei Loppersum in den Graben gerutscht und liegt auf der Seite. Ihr seid mit eurem Sanitätsfahrzeug zufällig als Erste vor Ort. Etwa 30 Personen steigen aus oder liegen am Straßenrand.",
+      "steps": [
+        {
+          "topic": "manv",
+          "type": "single",
+          "question": "Was macht ihr als Erstes?",
+          "options": [
+            "Fahrzeug sicher abstellen, Eigenschutz, Lage erkunden und Rückmeldung an die Leitstelle mit „MANV“ und Nachforderung",
+            "Sofort den nächstbesten Verletzten versorgen",
+            "In den Bus klettern und alle herausholen",
+            "Auf den Rettungsdienst warten und nichts tun"
+          ],
+          "answer": 0,
+          "explanation": "Die erste Rückmeldung entscheidet, wie viele Kräfte kommen. Ohne sie fehlen später Fahrzeuge und Personal."
+        },
+        {
+          "situation": "Die Leitstelle bestätigt: Es kommen mehrere RTW, Notärzte, LNA und OrgL sowie die Feuerwehr. Bis dahin dauert es etwa 12 Minuten.",
+          "topic": "manv",
+          "type": "single",
+          "question": "Wie verschafft ihr euch schnell einen Überblick über die Verletzten?",
+          "options": [
+            "Alle, die gehen können, zu einem Sammelpunkt schicken; dann die Liegenden der Reihe nach vorsichten",
+            "Jeden Patienten vollständig nach xABCDE untersuchen, bevor ihr zum nächsten geht",
+            "Die Fahrgäste selbst entscheiden lassen, wer zuerst behandelt wird",
+            "Mit dem lautesten Patienten anfangen"
+          ],
+          "answer": 0,
+          "explanation": "Vorsichtung heißt: in Sekunden einschätzen, kennzeichnen, weiter. Die vollständige Untersuchung kommt später am Behandlungsplatz."
+        },
+        {
+          "topic": "manv",
+          "type": "single",
+          "question": "Eine Frau liegt am Boden, atmet etwa 36-mal pro Minute, der Radialispuls ist nicht tastbar. Welche Kategorie?",
+          "options": [
+            "Rot (SK I)",
+            "Gelb (SK II)",
+            "Grün (SK III)",
+            "Blau (SK IV)"
+          ],
+          "answer": 0,
+          "explanation": "Atemfrequenz über 30 und fehlender Radialispuls sind Zeichen für akute Lebensgefahr – sofortige Behandlung."
+        },
+        {
+          "topic": "manv",
+          "type": "single",
+          "question": "Ein Mann hat eine stark spritzende Blutung am Unterschenkel. Was machst du während der Sichtung?",
+          "options": [
+            "Sofort Blutung stoppen (Tourniquet oder Druckverband), Kategorie rot, dann weiter zum nächsten",
+            "Kennzeichnen und weitergehen – behandelt wird später",
+            "Bei ihm bleiben, bis der Rettungsdienst kommt",
+            "Ihn zum Bus zurücktragen"
+          ],
+          "answer": 0,
+          "explanation": "Lebensrettende Sofortmaßnahmen, die nur Sekunden dauern, sind auch während der Sichtung erlaubt – das Tourniquet ist dafür ideal."
+        },
+        {
+          "topic": "manv",
+          "type": "single",
+          "question": "Der erste Organisatorische Leiter trifft ein. Was tust du?",
+          "options": [
+            "Ihm kurz die Lage übergeben (Anzahl, Kategorien, Gefahren, was bisher passiert ist) und seine Anweisungen befolgen",
+            "Ihn ignorieren und weiterarbeiten",
+            "Ihm die Leitung verweigern, weil du zuerst da warst",
+            "Nach Hause fahren, weil jetzt Profis da sind"
+          ],
+          "answer": 0,
+          "explanation": "Saubere Übergabe der Führung ist entscheidend. Danach arbeitest du in der neuen Struktur weiter – jede Hand wird gebraucht."
+        }
+      ]
+    },
+    {
+      "id": "c6-festival",
+      "topic": "sd",
+      "type": "case",
+      "title": "Festival im Sommer",
+      "scenario": "Samstagabend auf einem Open-Air-Festival in der Region, 28 °C, rund 8.000 Besucher. Du bist mit einer Fußstreife unterwegs. Vor der Bühne winkt dich ein Ordner zu einer jungen Frau, die am Boden sitzt.",
+      "steps": [
+        {
+          "topic": "vergiftung",
+          "type": "single",
+          "question": "Sie ist schläfrig, spricht verwaschen und weiß nicht, wo sie ist. Ihre Freundin sagt, sie habe nur ein Bier getrunken. Woran denkst du?",
+          "options": [
+            "Mögliche K.-o.-Tropfen oder andere Drogen – ernst nehmen, nicht allein lassen",
+            "Sie ist einfach betrunken – Wasser geben und sitzen lassen",
+            "Sie spielt das nur",
+            "Sonnenbrand"
+          ],
+          "answer": 0,
+          "explanation": "Die Symptome passen nicht zur Trinkmenge. Bei Verdacht auf K.-o.-Tropfen: überwachen, Atemwege sichern und Rettungsdienst einbeziehen."
+        },
+        {
+          "situation": "Unterwegs fällt euch auf, dass die Menge vor der Bühne immer dichter drängt.",
+          "topic": "beurteilung",
+          "type": "single",
+          "question": "Wie geht ihr weiter vor?",
+          "options": [
+            "Mit Unterstützung in die Unfallhilfsstelle bringen, xABCDE, Blutzucker messen, Vitalwerte, engmaschig überwachen",
+            "Vor Ort sitzen lassen und in einer Stunde wiederkommen",
+            "Ihr Kaffee geben",
+            "Die Freundin mit ihr nach Hause schicken"
+          ],
+          "answer": 0,
+          "explanation": "In der Unfallhilfsstelle kann man in Ruhe untersuchen und überwachen. Der Blutzucker gehört bei jeder Bewusstseinsstörung dazu."
+        },
+        {
+          "topic": "sd",
+          "type": "single",
+          "question": "Kurz darauf meldet ein Ordner: Vor der Bühne kippen mehrere Menschen um, es wird gedrückt. Was ist richtig?",
+          "options": [
+            "Sofort über Funk an die Einsatzleitung melden, damit Veranstalter und Ordner die Menge entlasten (Musik stoppen, Durchsage)",
+            "Allein in die Menge laufen und Leute herausziehen",
+            "Nichts melden – das regelt sich",
+            "Die Bühne stürmen"
+          ],
+          "answer": 0,
+          "explanation": "Bei Gedränge drohen Quetschungen und Panik. Die Ursache muss die Veranstaltungsleitung beseitigen – deine schnelle Meldung ist entscheidend."
+        },
+        {
+          "topic": "kommunikation",
+          "type": "single",
+          "question": "Der Rettungsdienst holt die junge Frau ab. Was gibst du weiter?",
+          "options": [
+            "Strukturierte Übergabe inkl. Verdacht auf K.-o.-Tropfen, Uhrzeit, Verlauf, Messwerte, Protokoll",
+            "Nur ihren Namen",
+            "Gar nichts – der Rettungsdienst untersucht selbst",
+            "Dass sie wohl betrunken ist"
+          ],
+          "answer": 0,
+          "explanation": "Der Verdacht ist wichtig: Im Krankenhaus kann gezielt untersucht werden – Spuren sind nur kurze Zeit nachweisbar."
+        }
+      ]
+    },
+    {
+      "id": "c6-hof",
+      "topic": "einsatz",
+      "type": "case",
+      "title": "Unfall auf dem Bauernhof",
+      "scenario": "Erntezeit. Bei einem Hoffest ruft man dich in die Maschinenhalle: Ein Mann hat sich beim Reparieren einer Maschine die Hand verletzt. Es blutet stark, sein Kollege hält die Hand hoch.",
+      "steps": [
+        {
+          "topic": "einsatz",
+          "type": "single",
+          "question": "Was prüfst du zuerst?",
+          "options": [
+            "Ob die Maschine aus und gesichert ist (Eigenschutz), dann kritische Blutung",
+            "Den Blutdruck",
+            "Ob er gegen Tetanus geimpft ist",
+            "Seine Personalien"
+          ],
+          "answer": 0,
+          "explanation": "Laufende Maschinen und Zapfwellen sind eine große Gefahr – erst sichern lassen. Dann gilt x vor ABCDE: lebensbedrohliche Blutung zuerst."
+        },
+        {
+          "topic": "trauma",
+          "type": "single",
+          "question": "Zwei Finger sind abgetrennt, aus der Wunde spritzt es. Ein Druckverband stoppt die Blutung nicht. Was jetzt?",
+          "options": [
+            "Tourniquet am Oberarm anlegen, Uhrzeit notieren",
+            "Weitere Kompressen auf die Wunde legen und warten",
+            "Hand in Eiswasser tauchen",
+            "Wunde mit Desinfektionsmittel ausspülen"
+          ],
+          "answer": 0,
+          "explanation": "Wenn ein Druckverband nicht reicht, ist das Tourniquet das Mittel der Wahl. Uhrzeit dokumentieren und an den Rettungsdienst weitergeben."
+        },
+        {
+          "situation": "Der Rettungsdienst ist alarmiert. Der Patient wird blass und unruhig, Puls 120/min.",
+          "topic": "trauma",
+          "type": "single",
+          "question": "Wie geht ihr mit den abgetrennten Fingern um?",
+          "options": [
+            "Trocken und steril einpacken, in einen Beutel; diesen in einen zweiten Beutel mit Eiswasser",
+            "Direkt auf Eis legen",
+            "Wegwerfen – man kann sie eh nicht annähen",
+            "In ein Glas mit Wasser legen"
+          ],
+          "answer": 0,
+          "explanation": "Richtig gekühlt können Amputate oft replantiert werden. Gewebe darf aber nie direkt mit Eis in Kontakt kommen."
+        },
+        {
+          "topic": "kreislauf",
+          "type": "single",
+          "question": "Woran musst du jetzt denken?",
+          "options": [
+            "Beginnender Schock: flach lagern, Wärmeerhalt, Sauerstoff nach Protokoll, Vitalwerte engmaschig",
+            "Er hat nur Angst – beruhigen reicht",
+            "Etwas zu essen geben",
+            "Ihn ein paar Schritte gehen lassen"
+          ],
+          "answer": 0,
+          "explanation": "Blutverlust und Schmerz führen zum Schock. Wärmeerhalt ist dabei genauso wichtig wie die Lagerung."
+        }
+      ]
+    },
+    {
+      "id": "c6-geburt",
+      "topic": "einsatz",
+      "type": "case",
+      "title": "Wehen beim Kirchenkonzert",
+      "scenario": "Weihnachtskonzert in der Kirche. Eine 32-jährige Frau in der 38. Schwangerschaftswoche bekommt starke, regelmäßige Wehen. Es ist ihr drittes Kind, die letzte Geburt ging sehr schnell.",
+      "steps": [
+        {
+          "topic": "einsatz",
+          "type": "single",
+          "question": "Was veranlasst du zuerst?",
+          "options": [
+            "Rettungsdienst über Leitstelle alarmieren (Hinweis: Geburt läuft, 3. Kind, schnelle Geburten)",
+            "Sie selbst mit dem Auto in die Klinik fahren lassen",
+            "Abwarten, ob die Wehen aufhören",
+            "Die Frau bitten, mitzupressen, damit es schneller geht"
+          ],
+          "answer": 0,
+          "explanation": "Bei Mehrgebärenden mit schnellen Geburten kann es sehr schnell gehen. Frühzeitig alarmieren – die Leitstelle schickt ggf. Notarzt bzw. Hebamme mit."
+        },
+        {
+          "situation": "Kurz darauf sagt sie: „Ich muss pressen!“ Der Kopf des Kindes wird sichtbar. Der Rettungsdienst braucht noch etwa 5 Minuten.",
+          "topic": "einsatz",
+          "type": "single",
+          "question": "Wie lagerst du die Frau?",
+          "options": [
+            "Bequem nach ihrem Wunsch, nicht flach auf dem Rücken – z. B. Linksseitenlage oder halbsitzend",
+            "Flach auf dem Rücken mit erhöhten Beinen",
+            "Im Stehen festhalten",
+            "Bauchlage"
+          ],
+          "answer": 0,
+          "explanation": "Flache Rückenlage kann die untere Hohlvene abdrücken. Ein ruhiger, warmer, geschützter Ort (Sichtschutz!) hilft zusätzlich."
+        },
+        {
+          "topic": "einsatz",
+          "type": "single",
+          "question": "Was ist jetzt richtig?",
+          "options": [
+            "Unterlage und Tücher bereitlegen, Kopf nicht ziehen, Kind beim Austreten nur sanft auffangen und stützen",
+            "Am Kopf ziehen, damit es schneller geht",
+            "Die Beine der Frau zusammendrücken, bis der Rettungsdienst da ist",
+            "Weggehen und auf den Rettungsdienst warten"
+          ],
+          "answer": 0,
+          "explanation": "Eine Geburt läuft meist von selbst. Niemals ziehen oder aufhalten – nur auffangen, stützen und die Zeit notieren."
+        },
+        {
+          "topic": "kinder",
+          "type": "single",
+          "question": "Das Kind ist geboren. Was tust du?",
+          "options": [
+            "Abtrocknen, auf den Bauch der Mutter legen (Haut-zu-Haut), zudecken, Kopf bedecken, Atmung beobachten",
+            "Nabelschnur sofort durchschneiden",
+            "Kind kopfüber halten und klapsen",
+            "Kind baden"
+          ],
+          "answer": 0,
+          "explanation": "Wärme, Abtrocknen und Beobachtung sind die wichtigsten Maßnahmen. Die Nabelschnur kann warten, bis der Rettungsdienst sie steril abklemmt."
+        }
+      ]
+    }
+  ]
+}

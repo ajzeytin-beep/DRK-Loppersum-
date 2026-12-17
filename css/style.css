@@ -272,6 +272,11 @@ input:focus { outline: 2px solid var(--red); outline-offset: 1px; border-color: 
 }
 .level-card.current .level-num, .level-card.exam:not(.locked) .level-num { background: var(--red); color: #fff; }
 .level-card.done .level-num { background: var(--green-soft); color: var(--green); }
+/* Erweiterung „Einsatzpraxis“ */
+.level-card.expert { border-color: rgba(227, 6, 19, 0.45); background: linear-gradient(135deg, rgba(227, 6, 19, 0.12), var(--surface) 60%); }
+.level-card.expert:not(.locked):not(.done) .level-num { background: var(--red); color: #fff; }
+.level-card.expert.locked { opacity: 0.65; }
+.level-card.expert h3 .tag { font-size: 0.7rem; vertical-align: middle; margin-left: 0.35rem; }
 .level-body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .level-body h3 { margin-bottom: 0.25rem; }
 .level-body p { font-size: 0.88rem; color: var(--muted); margin-bottom: 0.75rem; }

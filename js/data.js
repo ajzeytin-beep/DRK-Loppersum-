@@ -1,7 +1,7 @@
 // Lädt Themen, Stufen, Fragen und Merkkarten aus /data.
 export const DATA = { topics: [], topicMap: {}, levels: [], items: [], byId: {}, cards: [], sources: {}, protocol: { form: [], scenarios: [] } };
 
-const LEVEL_FILES = ["level1", "level2", "level3", "level4"];
+const LEVEL_FILES = ["level1", "level2", "level3", "level4", "level6"];
 
 export async function loadData() {
   const get = (f) => fetch(`data/${f}.json`).then((r) => {
@@ -23,6 +23,9 @@ export async function loadData() {
     }
   }
 }
+
+// Stufe 6 „Einsatzpraxis“ ist die Erweiterung für die Besten (Stufe 5 ist die Prüfungssimulation)
+export const EXPERT_LEVEL = 6;
 
 export const topicLabel = (id) => DATA.topicMap[id]?.label ?? id;
 export const topicShort = (id) => DATA.topicMap[id]?.short ?? id;

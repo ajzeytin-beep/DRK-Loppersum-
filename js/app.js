@@ -1,6 +1,6 @@
 import { CONFIG } from "./config.js";
 import * as store from "./store.js";
-import { DATA, loadData, topicLabel } from "./data.js";
+import { DATA, loadData, topicLabel, EXPERT_LEVEL } from "./data.js";
 import { renderItem, answerText, esc, shuffle } from "./quiz.js";
 import * as sync from "./sync.js";
 import { renderInstructor } from "./instructor.js";
@@ -48,8 +48,19 @@ function levelStats(level) {
 }
 
 function isUnlocked(level) {
+  if (level === EXPERT_LEVEL) return expertStatus().open;
   if (level <= 1 || store.getState().settings.unlockAll) return true;
   return levelStats(level - 1).pct >= CONFIG.unlockThreshold;
+}
+
+// Einsatzpraxis: nur durch eigene Leistung (der Schalter „Alle Stufen freischalten“ zählt hier nicht).
+// Ausbilder sehen die Stufe immer, damit sie die Inhalte kennen.
+function expertStatus() {
+  const st = store.getState();
+  const levels = [1, 2, 3, 4].map((l) => levelStats(l).pct);
+  const levelsOk = levels.every((x) => x >= CONFIG.expertThreshold);
+  const passed = st.exams.some((e) => e.passed);
+  return { open: st.profile?.role === "instructor" || (levelsOk && passed), levelsOk, passed, levels };
 }
 
 function topicStats() {
@@ -65,7 +76,7 @@ function topicStats() {
 function dueItems() {
   const p = store.getState().progress;
   const now = Date.now();
-  return DATA.items.filter((i) => i.level <= 4 && isUnlocked(i.level) && p[i.id] && p[i.id].due <= now);
+  return DATA.items.filter((i) => isUnlocked(i.level) && p[i.id] && p[i.id].due <= now);
 }
 
 function nextLevel() {
@@ -141,7 +152,7 @@ const ROUTES = [
   [/^#\/?$/, () => dashboard()],
   [/^#\/start(?:\/([\w-]+))?$/, (m) => loginView(m[1] || "anmelden")],
   [/^#\/abmelden$/, () => logoutAll()],
-  [/^#\/lernen\/([1-4])$/, (m) => learnLevel(Number(m[1]))],
+  [/^#\/lernen\/([1-46])$/, (m) => learnLevel(Number(m[1]))],
   [/^#\/protokoll$/, () => renderProtocolList(view)],
   [/^#\/protokoll\/([\w-]+)$/, (m) => renderProtocolExercise(view, m[1])],
   [/^#\/thema\/([\w-]+)$/, (m) => topicTraining(m[1])],
@@ -510,7 +521,7 @@ function profileView() {
 function dashboard() {
   const st = store.getState();
   const p = st.progress;
-  const learnItems = DATA.items;
+  const learnItems = DATA.items.filter((i) => i.level <= 4); // Gesamtfortschritt = Grundausbildung
   const mastered = learnItems.filter((i) => p[i.id]?.last === true).length;
   const total = learnItems.length ? mastered / learnItems.length : 0;
   const answered = st.history.length;
@@ -524,6 +535,33 @@ function dashboard() {
   const greet = hour < 11 ? "Moin" : hour < 18 ? "Moin" : "Moin moin";
 
   const levelCard = (lv) => {
+    if (lv.level === EXPERT_LEVEL) {
+      const s = levelStats(lv.level);
+      const x = expertStatus();
+      if (!x.open) {
+        const missing = [
+          x.levelsOk ? null : `alle Stufen zu ${Math.round(CONFIG.expertThreshold * 100)} % sicher`,
+          x.passed ? null : "Prüfungssimulation bestanden",
+        ].filter(Boolean).join(" + ");
+        return `
+        <div class="level-card locked expert" aria-disabled="true">
+          <div class="level-num">${icon("lock")}</div>
+          <div class="level-body">
+            <h3>${esc(lv.title)} <span class="tag tag-red">Erweiterung</span></h3><p>${esc(lv.description)}</p>
+            <div class="level-foot"><span>Freischalten: ${esc(missing)}</span></div>
+          </div>
+        </div>`;
+      }
+      return `
+        <a class="level-card expert ${s.pct >= CONFIG.unlockThreshold ? "done" : ""}" href="#/lernen/${lv.level}">
+          <div class="level-num">${icon("award")}</div>
+          <div class="level-body">
+            <h3>${esc(lv.title)} <span class="tag tag-red">Erweiterung</span></h3><p>${esc(lv.description)}</p>
+            <div class="level-foot"><span>${s.mastered} / ${s.total} sicher</span><strong>${pctText(s.pct)}</strong></div>
+            ${bar(s.pct)}
+          </div>
+        </a>`;
+    }
     if (lv.level === 5) {
       const open = isUnlocked(5);
       return `
@@ -600,7 +638,7 @@ function dashboard() {
       </section>
       <section class="card">
         <div class="card-head"><h2>Alle Themen</h2></div>
-        <div class="chips">${DATA.topics.map((t) => `<a class="chip" href="#/thema/${t.id}">${esc(t.label)}</a>`).join("")}</div>
+        <div class="chips">${DATA.topics.filter((t) => DATA.items.some((i) => isUnlocked(i.level) && (i.topic === t.id || (i.type === "case" && i.steps.some((x) => x.topic === t.id))))).map((t) => `<a class="chip" href="#/thema/${t.id}">${esc(t.label)}</a>`).join("")}</div>
       </section>
     </div>`;
 }
@@ -683,9 +721,9 @@ function sessionResult(title, results, again) {
 
 function learnLevel(level) {
   if (!isUnlocked(level)) { location.hash = "#/"; return; }
-  const lv = DATA.levels[level - 1];
+  const lv = DATA.levels.find((l) => l.level === level);
   const pool = DATA.items.filter((i) => i.level === level);
-  const size = level === 4 ? Math.min(4, pool.length) : CONFIG.sessionSize;
+  const size = level === 4 ? Math.min(4, pool.length) : level === EXPERT_LEVEL ? 8 : CONFIG.sessionSize;
   const start = () => runSession({ title: `Stufe ${level}: ${lv.title}`, items: pickItems(pool, size), mode: "learn", again: start });
   start();
 }

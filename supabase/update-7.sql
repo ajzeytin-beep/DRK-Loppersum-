@@ -65,7 +65,7 @@ begin
   where jsonb_typeof(a) = 'object'
     and coalesce(a->>'question_id', '') ~ '^[a-z0-9-]{1,40}(#[0-9]{1,2})?$'
     and coalesce(a->>'topic', '') ~ '^[a-z]{1,20}$'
-    and coalesce(a->>'level', '') ~ '^[0-5]$'
+    and coalesce(a->>'level', '') ~ '^[0-9]$'
     and coalesce(a->>'correct', '') in ('true', 'false')
     and coalesce(a->>'mode', 'learn') in ('learn', 'topic', 'review', 'exam', 'protocol');
 
